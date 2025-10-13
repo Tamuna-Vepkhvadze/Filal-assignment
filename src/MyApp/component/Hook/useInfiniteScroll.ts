@@ -8,7 +8,6 @@ interface InfiniteScrollProps {
 }
 
 const useAutoInfiniteScroll = ({ queryHooks, offset = 150 }: InfiniteScrollProps) => {
-  // Flattened photos from all hooks
   const photos = queryHooks.flatMap(h => h.data?.pages.flat() ?? []);
   const isLoading = queryHooks.some(h => h.isLoading);
   const isFetchingNextPage = queryHooks.some(h => h.isFetchingNextPage);

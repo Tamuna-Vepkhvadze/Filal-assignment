@@ -1,59 +1,76 @@
-import React, { useEffect } from "react"
-import SearchHeader from "./SearchHeader"
-import SearchInput from "./SearchInput"
-import LoadingSpinner from "./LoadingSpinner"
-import EmptyState from "./EmptyState"
-import PhotoGrid from "./PhotoGrid"
-import useserch from "../../../component/Hook/useserch"
-import useAutoInfiniteScroll from "../../../component/Hook/useInfiniteScroll"
-import { useNavigate } from "react-router-dom"
-import { useGlobalState } from "../../../../zustand/GalwryState"
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import LoadingSpinner from "./LoadingSpinner";
+import EmptyState from "./EmptyState";
+import PhotoGrid from "./PhotoGrid";
+import { useGlobalState } from "../../../../zustand/GalwryState";
+import useSearch from "../../../component/Hook/useserch";
 
-interface serchPageProp {
-  query: string
-  pageprop: string
-  setQuery: (query: string) => void
+interface SerchPageProps {
+  query: string;
+  pageprop: string;
 }
 
-const SerchPage: React.FC<serchPageProp> = ({ query, setQuery, pageprop }) => {
-  const navigate = useNavigate()
-  const direction = (id: string) => navigate(`/detilePage/${id}`)
+const SerchPage: React.FC<SerchPageProps> = ({ query, pageprop }) => {
+  const navigate = useNavigate();
+  const { mainGallery, appendMainGallery, setMainGallery, page, setPage, searchScrollY, saveSearchScroll } =
+    useGlobalState();
 
-  const { mainGallery, setMainGallery } = useGlobalState()
-  const hasCache = mainGallery.length > 0
+  const { data, isLoading } = useSearch(pageprop, page);
+  
 
-  // მხოლოდ მაშინ გააქტიურდება სერჩ ქოლი, თუ ქეში ცარიელია
-  const serch = useserch(pageprop)
-  const { photos, isLoading } = useAutoInfiniteScroll({
-    queryHooks: hasCache ? [] : [serch],
-  })
-
-  // თუ პირველად ჩაიტვირთა და ქეში არ გვქონდა → შენახე
   useEffect(() => {
-    if (!hasCache && photos.length > 0) {
-      setMainGallery(photos)
+    window.scrollTo(0, searchScrollY);
+  }, [searchScrollY]);
+
+ 
+  useEffect(() => {
+    const handleScroll = () => saveSearchScroll(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [saveSearchScroll]);
+
+ 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      appendMainGallery(data);
     }
-  }, [photos, hasCache, setMainGallery])
+  }, [data, appendMainGallery]);
 
-  const displayPhotos = hasCache ? mainGallery : photos
+  
+  useEffect(() => {
+    if (!pageprop.trim()) {
+      setMainGallery([]);
+      setPage(1);
+    }
+  }, [pageprop, setMainGallery, setPage]);
 
-  console.log("📸 გაჩვენებს", displayPhotos.length, "ფოტოს")
+  const goToDetail = (id: string) => navigate(`/detilePage/${id}`);
+
+  const displayPhotos = mainGallery;
+
+  const perPage = 20; 
+  const hasMore = data ? data.length === perPage : false;
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      <SearchHeader />
+    <div className="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <SearchInput query={query} setQuery={setQuery} />
-
-        {isLoading && !hasCache && photos.length === 0 && <LoadingSpinner />}
+        {isLoading && displayPhotos.length === 0 && <LoadingSpinner />}
         {!isLoading && displayPhotos.length === 0 && query && <EmptyState />}
 
         {displayPhotos.length > 0 && (
-          <PhotoGrid photos={displayPhotos} direction={direction} />
+          <PhotoGrid
+            photos={displayPhotos}
+            direction={goToDetail}
+            page={page}
+            setPage={setPage}
+            isLoading={isLoading}
+            hasMore={hasMore}
+          />
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SerchPage
+export default SerchPage;
