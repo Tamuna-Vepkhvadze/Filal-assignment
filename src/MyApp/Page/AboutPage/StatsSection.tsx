@@ -3,11 +3,12 @@
 const StatsSection = () => {
 
     const stats = [
-    { icon: "📷", value: "10,000+", label: "ფოტოები", color: "from-purple-500 to-pink-500" },
-    { icon: "👥", value: "5,000+", label: "მომხმარებლები", color: "from-cyan-500 to-blue-500" },
-    { icon: "🏆", value: "50+", label: "ჯილდოები", color: "from-green-500 to-emerald-500" },
-    { icon: "❤️", value: "100%", label: "ხარისხი", color: "from-red-500 to-pink-500" },
-  ];
+    { icon: "📷", value: "10,000+", label: "Photos", color: "from-purple-500 to-pink-500" },
+    { icon: "👥", value: "5,000+", label: "Users", color: "from-cyan-500 to-blue-500" },
+    { icon: "🏆", value: "50+", label: "Awards", color: "from-green-500 to-emerald-500" },
+    { icon: "❤️", value: "100%", label: "Quality", color: "from-red-500 to-pink-500" },
+];
+
   return (
  
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
