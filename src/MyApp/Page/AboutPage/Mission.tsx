@@ -5,12 +5,21 @@ interface missioncardType {
 }
 const Mission = () => {
 
-    const cards:missioncardType[] = [
-        {title:"🎯 მისია", description:"ვქმნით პლატფორმას, სადაც ფოტოგრაფები შეუძლიათ გააზიარონ თავიანთი შემოქმედება და შთაგონება"},
-        {title:"👁️ ხედვა", description:"გავხდეთ მსოფლიოში აღიარებული პლატფორმა ვიზუალური ხელოვნების პოპულარიზაციისთვის"},
-        {title:"💎 ღირებულებები", description:" ხარისხი, კრეატიულობა და საზოგადოება - ეს არის ჩვენი მთავარი პრინციპები."}
-        
-    ]
+    const cards: missioncardType[] = [
+    { 
+        title: "🎯 Mission", 
+        description: "We are creating a platform where photographers can share their creativity and inspiration." 
+    },
+    { 
+        title: "👁️ Vision", 
+        description: "To become a globally recognized platform for promoting visual arts." 
+    },
+    { 
+        title: "💎 Values", 
+        description: "Quality, creativity, and community — these are our core principles." 
+    }
+]
+
  const gradients = [
     "bg-gradient-to-br from-green-500 to-emerald-500",
     "bg-gradient-to-br from-cyan-500 to-blue-500",

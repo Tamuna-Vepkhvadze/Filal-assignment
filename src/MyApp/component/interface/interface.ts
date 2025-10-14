@@ -42,7 +42,7 @@ export interface Photo {
     };
   };
 
-  /** 👇 დამატებული ველები Unsplash-ის /photos/:id response-იდან */
+
   views?: number;
   downloads?: number;
 
@@ -62,4 +62,12 @@ export interface Photo {
       meta_description?: string;
     };
   }[];
+}
+export interface User {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  photo?: string;
+  provider?: string;
 }

@@ -4,11 +4,12 @@ import About from "../Page/AboutPage/About"
 import ContactPage from "../Page/ContactPage/ContactPage"
 import Leyout from "../Page/Leyout"
 import ElectricLoading from "../component/loader"
-import DetilePage from "../Page/detailePage/detilePage"
-
+import Login from "../Page/UserPage/UserLogin/Login"
+import FavoritesPage from "../Page/UserPage/uzerProfile/FavoritesPage"
+import UzerRegistration from "../Page/UserPage/UserRegistration/uzerRegistration"
+import ErrorPage404 from "../Page/Error/Error"
 
 const AppNavigation = () => {
-  
 return(
     <Routes>
         <Route path="/" element = {<Leyout/>}>
@@ -16,9 +17,11 @@ return(
             <Route path="About" element= {<About/>}/>
             <Route path="ContactPage" element= {<ContactPage/>}/>
             <Route path="ElectricLoading" element= {<ElectricLoading/>}/>
-            <Route path="detilePage/:id" element={<DetilePage/>}/>
+            <Route path="uzerRegistration" element={<UzerRegistration/>}/>
+            <Route path="Login" element={<Login/>}/>
+            <Route path="FavoritesPage" element={<FavoritesPage/>}/>
         </Route>
+    <Route path="*" element={<ErrorPage404 />} />
     </Routes>
 )}
-
 export default AppNavigation

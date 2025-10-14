@@ -1,5 +1,6 @@
 import Logo from "./Logo";
 import Navigation from "./Nvigation";
+import RegisterButton from "./RegisterButton";
 
 const Header = () => {
   return (
@@ -8,6 +9,7 @@ const Header = () => {
         <div className="flex items-center justify-between">
           <Logo />
           <Navigation />
+          <RegisterButton/>
         </div>
       </div>
       <div className="h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500"></div>

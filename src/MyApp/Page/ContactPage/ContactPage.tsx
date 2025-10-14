@@ -1,73 +1,70 @@
 import { useState, type FormEvent } from "react";
 
-
-
 const ContactPage = () => {
- const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
 
-  const handleSubmit = (e:FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    alert('გმადლობთ! თქვენი შეტყობინება გაიგზავნა! 📩');
+    alert('Thank you! Your message has been sent! 📩');
     setFormData({ name: '', email: '', message: '' });
   };
 
   const contactInfo = [
     { icon: "✉️", title: "Email", value: "info@photogallery.ge", color: "from-purple-500 to-pink-500" },
     { icon: "☎️", title: "Phone", value: "+995 555 123 456", color: "from-cyan-500 to-blue-500" },
-    { icon: "📍", title: "Address", value: "თბილისი, საქართველო", color: "from-green-500 to-emerald-500" },
+    { icon: "📍", title: "Address", value: "Tbilisi, Georgia", color: "from-green-500 to-emerald-500" },
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-12">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h1 className="text-6xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-4">
-            დაგვიკავშირდით 💬
+          <h1 className="text-6xl py-3 font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-4">
+            Contact Us 💬
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            გვაქვს კითხვები? ჩვენ აქ ვართ დასახმარებლად!
+            Have questions? We’re here to help!
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Form */}
           <div className="bg-white rounded-3xl shadow-2xl p-8 lg:p-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6">მოგვწერეთ შეტყობინება</h2>
+            <h2 className="text-3xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-gray-700 font-semibold mb-2">სახელი</label>
+                <label className="block text-gray-700 font-semibold mb-2">Name</label>
                 <input
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition duration-300"
-                  placeholder="თქვენი სახელი"
+                  placeholder="Your Name"
                   required
                 />
               </div>
               <div>
-                <label className="block text-gray-700 font-semibold mb-2">ელ-ფოსტა</label>
+                <label className="block text-gray-700 font-semibold mb-2">Email</label>
                 <input
                   type="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition duration-300"
                   placeholder="your@email.com"
                   required
                 />
               </div>
               <div>
-                <label className="block text-gray-700 font-semibold mb-2">შეტყობინება</label>
+                <label className="block text-gray-700 font-semibold mb-2">Message</label>
                 <textarea
                   value={formData.message}
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
-                  
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition duration-300 resize-none"
-                  placeholder="თქვენი შეტყობინება..."
+                  placeholder="Your Message..."
                   required
                 ></textarea>
               </div>
@@ -75,7 +72,7 @@ const ContactPage = () => {
                 type="submit"
                 className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300"
               >
-                გაგზავნა ✉️
+                Send ✉️
               </button>
             </form>
           </div>
@@ -83,10 +80,9 @@ const ContactPage = () => {
           {/* Contact Info */}
           <div className="space-y-6">
             <div className="bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl p-8 text-white shadow-2xl">
-              <h2 className="text-3xl font-bold mb-4">მოგვწერეთ ნებისმიერ დროს!</h2>
+              <h2 className="text-3xl font-bold mb-4">Reach Out Anytime!</h2>
               <p className="text-white text-opacity-90 text-lg">
-                ჩვენ ვართ აქ 24/7, რომ უპასუხოთ თქვენს შეკითხვებს და დაგეხმაროთ 
-                ფოტოგრაფიის სამყაროში.
+                We’re here 24/7 to answer your questions and help you explore the world of photography.
               </p>
             </div>
 
@@ -107,19 +103,7 @@ const ContactPage = () => {
               </div>
             ))}
 
-            <div className="bg-gradient-to-br from-cyan-500 to-blue-500 rounded-3xl p-8 text-white shadow-2xl">
-              <h3 className="text-2xl font-bold mb-4">📱 სოციალური ქსელები</h3>
-              <div className="flex space-x-4">
-                {['Facebook', 'Instagram', 'Twitter'].map((social) => (
-                  <button
-                    key={social}
-                    className="bg-white bg-opacity-20 backdrop-blur-sm px-6 py-2 rounded-full hover:bg-opacity-30 transition duration-300"
-                  >
-                    {social}
-                  </button>
-                ))}
-              </div>
-            </div>
+          
           </div>
         </div>
       </div>
@@ -127,5 +111,4 @@ const ContactPage = () => {
   );
 };
 
-
-export default ContactPage
+export default ContactPage;

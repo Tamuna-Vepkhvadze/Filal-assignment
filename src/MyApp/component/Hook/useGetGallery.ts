@@ -13,7 +13,11 @@ const useGetGallery = () => {
     initialPageParam: 1,
     staleTime: Infinity, 
     gcTime: Infinity, 
+    refetchOnWindowFocus: false,
+    
+    
   });
+  
 };
 
 export default useGetGallery;
