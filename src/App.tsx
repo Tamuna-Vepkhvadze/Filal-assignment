@@ -1,13 +1,14 @@
-import { useState } from 'react'
+
+import AppNavigation from './MyApp/Navigation/AppNavigation'
 
 
 
 function App() {
-  const [count, setCount] = useState(0)
+
 
   return (
     <>
-      <h1>hello</h1>
+      <AppNavigation/>
     </>
   )
 }
